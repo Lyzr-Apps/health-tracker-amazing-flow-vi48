@@ -1,0 +1,28 @@
+{
+  "agent_name": "NutriTrack Wellness Agent",
+  "agent_id": "6999710366df46343521bf44",
+  "description": "Conversational nutrition agent that collects user health profiles, logs daily meals and calculates calories/macros (protein, carbs, fats), tracks water intake, monitors health metrics (weight, blood sugar), flags dietary restriction violations, and provides personalized meal suggestions and recipes based on user goals",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "response_type": "string",
+    "message": "string",
+    "meal_data": "string",
+    "water_data": "string",
+    "health_metric": "string",
+    "meal_suggestions": "string",
+    "daily_summary": "string",
+    "warning": "string"
+  },
+  "example_response": {
+    "response_type": "Type of response: meal_log, water_log, health_metric, meal_suggestion, summary, profile_setup, general",
+    "message": "The main conversational response message to display to the user",
+    "meal_data": "sample",
+    "water_data": "sample",
+    "health_metric": "sample",
+    "meal_suggestions": "sample",
+    "daily_summary": "sample",
+    "warning": "sample"
+  }
+}

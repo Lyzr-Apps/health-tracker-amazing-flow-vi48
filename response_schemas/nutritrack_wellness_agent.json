@@ -1,0 +1,122 @@
+{
+  "agent_name": "NutriTrack Wellness Agent",
+  "agent_id": "6999710366df46343521bf44",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "response_type": {
+            "type": "string",
+            "description": "Type of response: meal_log, water_log, health_metric, meal_suggestion, summary, profile_setup, general"
+          },
+          "message": {
+            "type": "string",
+            "description": "The main conversational response message to display to the user"
+          },
+          "meal_data": {
+            "type": ["object", "null"],
+            "description": "Meal data when logging a meal",
+            "properties": {
+              "meal_type": {
+                "type": "string",
+                "description": "breakfast, lunch, dinner, or snack"
+              },
+              "food_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": { "type": "string" },
+                    "calories": { "type": "number" },
+                    "protein_g": { "type": "number" },
+                    "carbs_g": { "type": "number" },
+                    "fats_g": { "type": "number" }
+                  },
+                  "required": ["name", "calories", "protein_g", "carbs_g", "fats_g"],
+                  "additionalProperties": false
+                }
+              },
+              "total_calories": { "type": "number" },
+              "total_protein_g": { "type": "number" },
+              "total_carbs_g": { "type": "number" },
+              "total_fats_g": { "type": "number" }
+            },
+            "required": ["meal_type", "food_items", "total_calories", "total_protein_g", "total_carbs_g", "total_fats_g"],
+            "additionalProperties": false
+          },
+          "water_data": {
+            "type": ["object", "null"],
+            "description": "Water tracking data",
+            "properties": {
+              "glasses_logged": { "type": "number" },
+              "total_today": { "type": "number" },
+              "daily_goal": { "type": "number" }
+            },
+            "required": ["glasses_logged", "total_today", "daily_goal"],
+            "additionalProperties": false
+          },
+          "health_metric": {
+            "type": ["object", "null"],
+            "description": "Health metric data",
+            "properties": {
+              "metric_type": { "type": "string" },
+              "value": { "type": "number" },
+              "unit": { "type": "string" }
+            },
+            "required": ["metric_type", "value", "unit"],
+            "additionalProperties": false
+          },
+          "meal_suggestions": {
+            "type": ["array", "null"],
+            "description": "Meal suggestions when requested",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "description": { "type": "string" },
+                "calories": { "type": "number" },
+                "protein_g": { "type": "number" },
+                "carbs_g": { "type": "number" },
+                "fats_g": { "type": "number" },
+                "ingredients": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              },
+              "required": ["name", "description", "calories", "protein_g", "carbs_g", "fats_g", "ingredients"],
+              "additionalProperties": false
+            }
+          },
+          "daily_summary": {
+            "type": ["object", "null"],
+            "description": "Daily nutrition summary",
+            "properties": {
+              "total_calories": { "type": "number" },
+              "calorie_goal": { "type": "number" },
+              "total_protein_g": { "type": "number" },
+              "total_carbs_g": { "type": "number" },
+              "total_fats_g": { "type": "number" },
+              "meals_logged": { "type": "number" },
+              "water_glasses": { "type": "number" }
+            },
+            "required": ["total_calories", "calorie_goal", "total_protein_g", "total_carbs_g", "total_fats_g", "meals_logged", "water_glasses"],
+            "additionalProperties": false
+          },
+          "warning": {
+            "type": ["string", "null"],
+            "description": "Any dietary warning or flag"
+          }
+        },
+        "required": ["response_type", "message", "meal_data", "water_data", "health_metric", "meal_suggestions", "daily_summary", "warning"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

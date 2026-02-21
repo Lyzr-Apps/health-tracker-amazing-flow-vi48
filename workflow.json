@@ -1,0 +1,48 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "nutritrack_agent",
+        "type": "Agent",
+        "label": "NutriTrack Wellness Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Agent Response",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "nutritrack_agent"
+      },
+      {
+        "source": "nutritrack_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": {
+    "nutritrack_agent": {
+      "agent_id": "6999710366df46343521bf44",
+      "name": "NutriTrack Wellness Agent",
+      "description": "Conversational nutrition agent that collects user health profiles, logs daily meals and calculates calories/macros (protein, carbs, fats), tracks water intake, monitors health metrics (weight, blood sugar), flags dietary restriction violations, and provides personalized meal suggestions and recipes based on user goals",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "agent_type": "json",
+      "accessor": "json",
+      "has_module_outputs": false
+    }
+  }
+}

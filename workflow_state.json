@@ -1,0 +1,9 @@
+{
+  "agents": {
+    "nutritrack_wellness_agent": {
+      "agent_id": "6999710366df46343521bf44",
+      "name": "NutriTrack Wellness Agent",
+      "type": "single"
+    }
+  }
+}
